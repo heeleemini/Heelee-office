@@ -191,13 +191,17 @@
   }
   .actor:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:14px;}
   .bubble{
-    position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);
-    max-width:clamp(82px,22cqw,180px);
+    position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);
+    width:clamp(86px,26cqw,210px);
     background:rgba(255,255,255,.96);color:#4b3f52;border-radius:11px;
     padding:4px 7px;font-size:clamp(8px,1.18cqw,12.5px);font-weight:600;line-height:1.32;
     box-shadow:0 3px 10px rgba(40,10,30,.28);
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    display:block;overflow:hidden;
     word-break:break-word;text-align:left;
+    white-space:normal;
+  }
+  .bubble > i{
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:normal;
   }
   .bubble::after{
     content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);
@@ -795,7 +799,7 @@
       b.setAttribute("style", m.seat+";");
       b.setAttribute("aria-label", m.name+" 상태 바꾸기");
       b.innerHTML =
-        '<span class="bubble"></span>'+
+        '<span class="bubble"><i></i></span>'+
         '<span class="avatar" style="--c1:'+m.c1+';--c2:'+m.c2+'">'+esc(m.short)+'</span>'+
         '<span class="badge"><span class="dot"></span><span class="badge-name"></span></span>';
       b.addEventListener("click",function(){ openMember(id); });
@@ -810,9 +814,9 @@
       var m=member(id), k=statusKey(m.status);
       el.dataset.status=k;
       var note = (m.note && String(m.note).trim()) ? String(m.note).trim() : DEFAULT_NOTES[id];
-      var bub=el.querySelector(".bubble");
+      var bub=el.querySelector(".bubble > i");
       bub.textContent=note;
-      bub.title=note;
+      bub.parentNode.title=note;
       el.querySelector(".badge-name").textContent=META[id].chip;
       el.setAttribute("aria-label", META[id].name+" · "+statusLabel(m.status)+" · "+note);
     });

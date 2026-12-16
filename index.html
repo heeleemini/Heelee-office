@@ -179,7 +179,7 @@
   .stage{
     --zoom:1;
     position:relative;border-radius:20px;overflow:auto;
-    background:radial-gradient(120% 90% at 50% 0%, #43305f 0%, #2b1c45 70%);
+    background:radial-gradient(120% 90% at 50% 0%, #553094 0%, #3b1e6d 70%);
     box-shadow:inset 0 0 0 1px rgba(199,178,255,.18), inset 0 -30px 60px rgba(43,28,69,.35);
     max-height:min(78vh,720px);
   }
@@ -245,7 +245,7 @@
   }
   .rcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft);}
   .rcard-top{display:flex;align-items:center;gap:7px;}
-  .rcard .avatar{width:26px;height:26px;font-size:11px;box-shadow:none;}
+  .rcard .avatar{width:26px;height:26px;font-size:14px;box-shadow:none;}
   .rcard-name{font-size:11.5px;font-weight:800;color:#332647;line-height:1.25;}
   .rcard-name small{display:block;font-size:10px;font-weight:600;color:var(--sub);}
   .rcard-note{
@@ -305,7 +305,7 @@
   .msg{display:flex;gap:8px;align-items:flex-start;}
   .m-ava{
     flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
-    font-size:10.5px;font-weight:800;color:#fff;background:linear-gradient(145deg,var(--c1,#c4b5fd),var(--c2,#9d7fe0));
+    font-size:14px;font-weight:800;color:#fff;background:linear-gradient(145deg,var(--c1,#c4b5fd),var(--c2,#9d7fe0));
     box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);
   }
   .m-body{min-width:0;max-width:calc(100% - 34px);}
@@ -511,7 +511,7 @@
         </div>
         <div class="stage" id="stage">
           <div class="stage-inner" id="stage-inner">
-            <img src="office-v2.png" alt="히리 비서 오피스 3D 사무실" id="office-img">
+            <img src="office-v3.png" alt="히리 비서 오피스 3D 사무실" id="office-img">
             <!-- actors injected here -->
           </div>
         </div>
@@ -638,11 +638,11 @@
   var POLL_MS = 3000;
 
   var META = {
-    hiri:   {name:"대표 히리",        short:"히", chip:"대표 히리",        sender:"대표(히리)",        c1:"#f6cf8a", c2:"#e2a13c", seat:"top:30%;left:49.5%"},
-    pickle: {name:"히리미니미(피클)", short:"ㅎ", chip:"피클",             sender:"히리미니미(피클)", c1:"#a9c9f5", c2:"#5b8fd6", seat:"top:69%;left:49%"},
-    muse:   {name:"뮤즈(Muse)",       short:"M", chip:"뮤즈",             sender:"뮤즈(Muse)",       c1:"#f7b6d2", c2:"#e06a9e", seat:"top:63%;left:22%"},
-    gpt:    {name:"챗GPT",            short:"G", chip:"챗GPT",            sender:"챗GPT",            c1:"#a8e3c3", c2:"#3fae74", seat:"top:64%;left:76%"},
-    naver:  {name:"리미니미(버드)",  short:"리", chip:"리미니미",       sender:"리미니미(버드)",        c1:"#9af0c1", c2:"#03c75a", seat:"top:44%;left:85%"}
+    hiri:   {name:"대표 히리",        short:"👩🏻‍💻", chip:"대표 히리",        sender:"대표(히리)",        c1:"#efe3ff", c2:"#b9a0e8", seat:"top:26.5%;left:46.5%"},
+    pickle: {name:"히리미니미(피클)", short:"🫧", chip:"피클",             sender:"히리미니미(피클)", c1:"#b6d8fb", c2:"#5b8fd6", seat:"top:64.5%;left:48.5%"},
+    muse:   {name:"뮤즈(Muse)",       short:"🐰", chip:"뮤즈",             sender:"뮤즈(Muse)",       c1:"#ffd3e4", c2:"#ef8bb6", seat:"top:52.5%;left:17.5%"},
+    gpt:    {name:"챗GPT",            short:"🤖", chip:"챗GPT",            sender:"챗GPT",            c1:"#c4f0d9", c2:"#43b183", seat:"top:52.8%;left:77%"},
+    naver:  {name:"리미니미(버드)",  short:"🐥", chip:"리미니미",       sender:"리미니미(버드)",        c1:"#d8f5b8", c2:"#8fce6b", seat:"top:35.5%;left:75.5%"}
   };
   var ORDER = ["hiri","pickle","muse","gpt","naver"];
   var AI_IDS = ["pickle","muse","gpt","naver"];
@@ -898,11 +898,11 @@
     return "ceo";
   }
   function metaOfRole(role){
-    if(role==="pickle") return {id:"pickle",name:"히리미니미(피클)",short:"ㅎ",c1:META.pickle.c1,c2:META.pickle.c2};
-    if(role==="muse") return {id:"muse",name:"뮤즈(Muse)",short:"M",c1:META.muse.c1,c2:META.muse.c2};
-    if(role==="gpt") return {id:"gpt",name:"챗GPT",short:"G",c1:META.gpt.c1,c2:META.gpt.c2};
-    if(role==="naver") return {id:"naver",name:"리미니미(버드)",short:"리",c1:META.naver.c1,c2:META.naver.c2};
-    return {id:"hiri",name:"대표 히리",short:"히",c1:META.hiri.c1,c2:META.hiri.c2};
+    if(role==="pickle") return {id:"pickle",name:"히리미니미(피클)",short:META.pickle.short,c1:META.pickle.c1,c2:META.pickle.c2};
+    if(role==="muse") return {id:"muse",name:"뮤즈(Muse)",short:META.muse.short,c1:META.muse.c1,c2:META.muse.c2};
+    if(role==="gpt") return {id:"gpt",name:"챗GPT",short:META.gpt.short,c1:META.gpt.c1,c2:META.gpt.c2};
+    if(role==="naver") return {id:"naver",name:"리미니미(버드)",short:META.naver.short,c1:META.naver.c1,c2:META.naver.c2};
+    return {id:"hiri",name:"대표 히리",short:META.hiri.short,c1:META.hiri.c1,c2:META.hiri.c2};
   }
 
   function renderChat(){
@@ -1188,7 +1188,7 @@
 "\n"+
 "[office/members/{id}.json]  id = hiri | pickle | muse | gpt | naver\n"+
 "  name        표시 이름\n"+
-"  short       아바타 글자 (ㅎ / M / G / 리 / 히)\n"+
+"  short       아바타 이모지 (👩🏻‍💻 / 🫧 / 🐰 / 🤖 / 🐥)\n"+
 "  status      \"일하는 중\" | \"대기 중\" | \"완료\"\n"+
 "  note        말풍선에 보일 최근 한 줄 (60자 이내 권장)\n"+
 "  updatedAt   최근 갱신 시각 (ms)\n"+

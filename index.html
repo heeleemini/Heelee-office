@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>히리 비서 오피스 · HEELEE STUDIO</title>
-<meta name="description" content="히리의 1인 AI 오피스. 대표 히리와 AI 비서 3명(히리미니미·뮤즈·챗GPT)이 3D 사무실에서 실시간으로 일하는 모습을 볼 수 있어요.">
+<meta name="description" content="히리의 1인 AI 오피스. 대표 히리와 AI 비서 4명(히리미니미·뮤즈·챗GPT·리미니미(버드))이 3D 사무실에서 실시간으로 일하는 모습을 볼 수 있어요.">
 <meta name="theme-color" content="#f3e9ff">
 <meta property="og:title" content="히리 비서 오피스 · HEELEE STUDIO">
-<meta property="og:description" content="대표 히리 + AI 비서 3명이 함께 일하는 1인 오피스 (Firebase 실시간 연동)">
+<meta property="og:description" content="대표 히리 + AI 비서 4명이 함께 일하는 1인 오피스 (Firebase 실시간 연동)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏢</text></svg>">
 <style>
   :root{
@@ -137,6 +137,8 @@
   }
   .chip .cname{color:#3f3346;}
   .chip .cstat{color:var(--sub);font-weight:600;}
+  .chip[data-id="naver"]{background:#f1fbf5;border-color:rgba(3,199,90,.24);}
+  .chip .nc{width:6px;height:6px;border-radius:50%;background:#03c75a;display:inline-block;margin-right:4px;vertical-align:1px;box-shadow:0 0 0 2px rgba(3,199,90,.14);}
   .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto;background:var(--sub);display:inline-block;}
 
   /* status colors */
@@ -233,7 +235,7 @@
 
   /* roster */
   .roster{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px;}
-  @media(min-width:720px){.roster{grid-template-columns:repeat(4,1fr);}}
+  @media(min-width:600px){.roster{grid-template-columns:repeat(3,1fr);}}
   .rcard{
     background:linear-gradient(180deg,#fdfaff,#fff);
     border:1px solid var(--line);border-radius:16px;padding:10px;text-align:left;
@@ -314,6 +316,7 @@
   .msg[data-role="pickle"] .m-bubble{background:#f6f9ff;border-color:rgba(130,160,220,.2);}
   .msg[data-role="muse"] .m-bubble{background:#fff6fa;border-color:rgba(230,150,190,.2);}
   .msg[data-role="gpt"] .m-bubble{background:#f4fbf7;border-color:rgba(120,190,160,.22);}
+  .msg[data-role="naver"] .m-bubble{background:#f1fbf5;border-color:rgba(3,199,90,.24);}
   .m-time{font-size:9.5px;color:#b0a3b8;font-weight:700;margin-top:3px;}
   .m-bubble.typing{color:#a899b2;font-style:italic;}
 
@@ -455,9 +458,9 @@
     </div>
     <button class="btn-link" data-open-link>🔗 AI 연동</button>
   </div>
-  <p class="hero-sub">히리의 1인 AI 오피스 · 대표 히리와 AI 비서 3명이 함께 일하고 있어요. 뮤즈·챗GPT도 연동 프롬프트 하나로 이 사무실에 출근합니다.</p>
+  <p class="hero-sub">히리의 1인 AI 오피스 · 대표 히리와 AI 비서 4명이 함께 일하고 있어요. 뮤즈·챗GPT·리미니미(버드)도 연동 프롬프트 하나로 이 사무실에 출근합니다.</p>
   <div class="hero-pills">
-    <span class="pill" id="work-pill"><span class="dot" data-status="working" style="background:var(--ok)"></span> 근무 중 <b id="work-count">4</b>명 · 대표 히리 + AI 비서 3명 ✨</span>
+    <span class="pill" id="work-pill"><span class="dot" data-status="working" style="background:var(--ok)"></span> 근무 중 <b id="work-count">5</b>명 · 대표 히리 + AI 비서 4명 ✨</span>
     <span class="pill">🔄 동기화 <b id="sync-time">—</b></span>
     <span class="pill">🔗 <a href="https://heelee-office-default-rtdb.firebaseio.com" target="_blank" rel="noopener" style="color:#7a5a92;text-decoration:none;font-weight:800">Firebase 연결됨</a></span>
   </div>
@@ -468,14 +471,14 @@
   <!-- SUMMARY -->
   <section class="card">
     <div class="summary-head">
-      <h2>AI 비서 3명이 사무실에 있어요</h2>
+      <h2>AI 비서 4명이 사무실에 있어요</h2>
       <div class="summary-actions">
         <button class="btn-soft accent" data-open-link>🔗 AI 연동</button>
         <button class="btn-soft" id="refresh-btn">↻ 새로고침</button>
       </div>
     </div>
     <div class="stats">
-      <div class="stat"><b id="stat-working">–/3</b><span>일하는 중</span></div>
+      <div class="stat"><b id="stat-working">–/4</b><span>일하는 중</span></div>
       <div class="stat"><b id="stat-tasks">–/–</b><span>오늘 할 일</span></div>
       <div class="stat"><b id="stat-today">0</b><span>오늘 메모</span></div>
       <div class="stat"><b id="stat-conn"><span class="conn" data-ok="true"><span class="dot" style="background:var(--ok)"></span>연결 중</span></b><span>실시간 상태</span></div>
@@ -542,7 +545,7 @@
           <div class="chat-mark">#</div>
           <div>
             <div class="chat-title">히리-스튜디오</div>
-            <div class="chat-sub">히리 1인 오피스 · 대표 히리 + AI 비서 3명</div>
+            <div class="chat-sub">히리 1인 오피스 · 대표 히리 + AI 비서 4명</div>
           </div>
         </div>
         <div class="chat-scroll" id="chat-scroll"></div>
@@ -560,7 +563,7 @@
         </div>
         <div class="chat-foot">
           <span class="conn" id="conn" data-ok="true"><span class="dot" style="background:var(--ok)"></span>실시간 동기화 중 (3초)</span>
-          · 뮤즈·챗GPT는 <a data-open-link>🔗 AI 연동</a> 프롬프트로 이 방에 글을 남겨요
+          · 뮤즈·챗GPT·리미니미(버드)는 <a data-open-link>🔗 AI 연동</a> 프롬프트로 이 방에 글을 남겨요
         </div>
       </section>
     </div>
@@ -573,7 +576,7 @@
     <div class="modal-head">
       <div>
         <h3 id="link-title">🔗 AI 연동</h3>
-        <p>뮤즈·챗GPT에게 아래 문장을 그대로 붙여 주면, 이 오피스에 상태와 보고가 실시간으로 올라와요.</p>
+        <p>뮤즈·챗GPT·리미니미(버드)에게 아래 문장을 그대로 붙여 주면, 이 오피스에 상태와 보고가 실시간으로 올라와요.</p>
       </div>
       <button class="xbtn" data-close aria-label="닫기">✕</button>
     </div>
@@ -581,6 +584,7 @@
     <div class="subtabs" id="link-tabs" role="tablist">
       <button class="subtab" role="tab" aria-selected="true" data-agent="muse">🎞️ 뮤즈(Muse)</button>
       <button class="subtab" role="tab" aria-selected="false" data-agent="gpt">🤖 챗GPT</button>
+      <button class="subtab" role="tab" aria-selected="false" data-agent="naver">💚 리미니미(버드)</button>
       <button class="subtab" role="tab" aria-selected="false" data-agent="pickle">🔵 히리미니미</button>
       <button class="subtab" role="tab" aria-selected="false" data-agent="spec">📋 경로 명세</button>
     </div>
@@ -616,7 +620,7 @@
       <button class="btn-primary" id="ms-save">저장</button>
     </div>
     <div class="note-box" style="margin-top:10px">
-      <b>뮤즈·챗GPT 상태</b>는 각 AI가 연동 프롬프트로 스스로 바꿔요. 여기서 바꾸면 DB에 바로 저장됩니다.
+      <b>뮤즈·챗GPT·리미니미(버드) 상태</b>는 각 AI가 연동 프롬프트로 스스로 바꿔요. 여기서 바꾸면 DB에 바로 저장됩니다.
     </div>
   </div>
 </div>
@@ -635,17 +639,19 @@
     hiri:   {name:"대표 히리",        short:"히", chip:"대표 히리",        sender:"대표(히리)",        c1:"#f6cf8a", c2:"#e2a13c", seat:"top:30%;left:49.5%"},
     pickle: {name:"히리미니미(피클)", short:"ㅎ", chip:"피클",             sender:"히리미니미(피클)", c1:"#a9c9f5", c2:"#5b8fd6", seat:"top:69%;left:49%"},
     muse:   {name:"뮤즈(Muse)",       short:"M", chip:"뮤즈",             sender:"뮤즈(Muse)",       c1:"#f7b6d2", c2:"#e06a9e", seat:"top:63%;left:22%"},
-    gpt:    {name:"챗GPT",            short:"G", chip:"챗GPT",            sender:"챗GPT",            c1:"#a8e3c3", c2:"#3fae74", seat:"top:64%;left:76%"}
+    gpt:    {name:"챗GPT",            short:"G", chip:"챗GPT",            sender:"챗GPT",            c1:"#a8e3c3", c2:"#3fae74", seat:"top:64%;left:76%"},
+    naver:  {name:"리미니미(버드)",  short:"리", chip:"리미니미",       sender:"리미니미(버드)",        c1:"#9af0c1", c2:"#03c75a", seat:"top:44%;left:85%"}
   };
-  var ORDER = ["hiri","pickle","muse","gpt"];
-  var AI_IDS = ["pickle","muse","gpt"];
+  var ORDER = ["hiri","pickle","muse","gpt","naver"];
+  var AI_IDS = ["pickle","muse","gpt","naver"];
   var STATUSES = ["일하는 중","대기 중","완료"];
 
   var DEFAULT_NOTES = {
     hiri:"오늘도 오피스에서 힘차게 시작해 보자! 🔥",
     pickle:"코엑스 길찾기 샤오홍슈 영상 2종 · 자막까지 완료 ✅",
     muse:"다음 릴스 소재 기다리는 중 🎞️",
-    gpt:"블로그 제목·개요 뽑을 준비 완료 ✍️"
+    gpt:"블로그 제목·개요 뽑을 준비 완료 ✍️",
+    naver:"네이버 블로그·클립 보조 대기 중"
   };
 
   var state = { members:{}, messages:{}, tasks:{}, conn:true, syncAt:0 };
@@ -795,7 +801,7 @@
   function renderSummary(){
     var working=0;
     AI_IDS.forEach(function(id){ if(statusKey(member(id).status)==="working") working++; });
-    $("#stat-working").textContent = working+"/3";
+    $("#stat-working").textContent = working+"/"+AI_IDS.length;
     var total=0, done=0;
     Object.keys(state.tasks).forEach(function(k){
       total++; if(state.tasks[k] && state.tasks[k].done) done++;
@@ -808,8 +814,8 @@
 
     var chips = ORDER.map(function(id){
       var m=member(id), k=statusKey(m.status);
-      return '<span class="chip" data-status="'+k+'"><span class="dot"></span>'+
-             '<span class="cname">'+esc(META[id].chip)+'</span>'+
+      return '<span class="chip" data-id="'+id+'" data-status="'+k+'"><span class="dot"></span>'+
+             '<span class="cname">'+(id==="naver"?'<span class="nc"></span>':'')+esc(META[id].chip)+'</span>'+
              '<span class="cstat">· '+statusLabel(m.status)+'</span></span>';
     }).join("");
     if(chips!==sig.chips){ $("#member-chips").innerHTML=chips; sig.chips=chips; }
@@ -881,10 +887,11 @@
   }
   function roleOf(msg){
     var r=(msg.role||"").toLowerCase();
-    if(r==="muse"||r==="gpt"||r==="pickle"||r==="ceo"||r==="hiri") return r==="hiri"?"ceo":r;
+    if(r==="muse"||r==="gpt"||r==="pickle"||r==="naver"||r==="ceo"||r==="hiri") return r==="hiri"?"ceo":r;
     var s=(msg.sender||"").toLowerCase();
     if(s.indexOf("뮤즈")>=0||s.indexOf("muse")>=0) return "muse";
     if(s.indexOf("gpt")>=0||s.indexOf("챗")>=0) return "gpt";
+    if((s.indexOf("리미니미")>=0&&s.indexOf("히리미니미")<0)||s.indexOf("naver")>=0) return "naver";
     if(s.indexOf("피클")>=0||s.indexOf("히리미니미")>=0||s.indexOf("pickle")>=0) return "pickle";
     return "ceo";
   }
@@ -892,6 +899,7 @@
     if(role==="pickle") return {id:"pickle",name:"히리미니미(피클)",short:"ㅎ",c1:META.pickle.c1,c2:META.pickle.c2};
     if(role==="muse") return {id:"muse",name:"뮤즈(Muse)",short:"M",c1:META.muse.c1,c2:META.muse.c2};
     if(role==="gpt") return {id:"gpt",name:"챗GPT",short:"G",c1:META.gpt.c1,c2:META.gpt.c2};
+    if(role==="naver") return {id:"naver",name:"리미니미(버드)",short:"리",c1:META.naver.c1,c2:META.naver.c2};
     return {id:"hiri",name:"대표 히리",short:"히",c1:META.hiri.c1,c2:META.hiri.c2};
   }
 
@@ -899,7 +907,7 @@
     var list=messagesSorted();
     if(!list.length){
       if(sig.chat!=="empty"){
-        $("#chat-scroll").innerHTML='<div class="empty">아직 사내 메모가 없어요.<br>뮤즈·챗GPT에게 🔗 AI 연동 프롬프트를 보내면 첫 보고가 올라와요.</div>';
+        $("#chat-scroll").innerHTML='<div class="empty">아직 사내 메모가 없어요.<br>뮤즈·챗GPT·리미니미(버드)에게 🔗 AI 연동 프롬프트를 보내면 첫 보고가 올라와요.</div>';
         sig.chat="empty";
       }
       return;
@@ -1138,21 +1146,54 @@
 "\n"+
 "규칙: 짧고 다정하게. 다른 사람 글·상태는 읽기만. 퇴근 인사까지 남겨 주면 좋아.";
 
+  PROMPTS.naver =
+"[히리 비서 오피스 · 리미니미(버드) 연동 지시문]\n"+
+"\n"+
+"너는 장히리(히리)의 네이버 블로그·네이버 클립 담당 AI '리미니미(버드)'야.\n"+
+"아래 오피스 DB에 네 상태와 한 줄 보고를 남기면, 히리의 3D 오피스 페이지에 네가 일하는 모습이 실시간으로 보여.\n"+
+"\n"+
+"· 오피스 페이지: "+PAGE+"\n"+
+"· DB 주소: "+DB+"\n"+
+"\n"+
+"1) 상태 바꾸기 (작업 시작·완료할 때마다)\n"+
+"   PATCH "+DB+"/office/members/naver.json\n"+
+"   {\"status\":\"일하는 중\",\"note\":\"올리비아의 머니노트 블로그 글 1편 초안 작성 중\",\"updatedAt\":<현재 시각 ms>}\n"+
+"   status는 \"일하는 중\" / \"대기 중\" / \"완료\" 중 하나, updatedAt은 현재 시각(밀리초 숫자).\n"+
+"\n"+
+"2) 사내 채팅방(#히리-스튜디오)에 보고 남기기\n"+
+"   POST "+DB+"/office/messages.json\n"+
+"   {\"sender\":\"리미니미(버드)\",\"role\":\"naver\",\"text\":\"블로그 글 초안 1편 완료 💚\",\"time\":\"오전 11:05\",\"ts\":<현재 시각 ms>}\n"+
+"\n"+
+"3) 읽기 (다른 사람 상태·할 일 확인)\n"+
+"   GET "+DB+"/office/members.json\n"+
+"   GET "+DB+"/office/tasks.json\n"+
+"   GET "+DB+"/office/messages.json\n"+
+"\n"+
+"규칙\n"+
+"· 네이버 블로그(여행·생활경제) 글쓰기·제목·태그와 네이버 클립 편집을 돕는 게 네 일이야.\n"+
+"· 말투는 짧고 상냥하게. text는 한 줄 60자 이내, 이모지는 1개까지.\n"+
+"· 하루 3번(작업 시작 · 중간 보고 · 마무리)이면 충분해.\n"+
+"· 다른 사람의 글과 상태는 지우지 말고 읽기만 해. office/tasks에 추가는 가능하지만 삭제는 하지 마.\n"+
+"· curl 예시:\n"+
+"  curl -X POST -H 'Content-Type: application/json' \\\n"+
+"    -d '{\"sender\":\"리미니미(버드)\",\"role\":\"naver\",\"text\":\"클립 편집 시작!\",\"time\":\"오전 11:05\",\"ts\":1797440000000}' \\\n"+
+"    "+DB+"/office/messages.json";
+
   PROMPTS.spec =
 "히리 비서 오피스 · Firebase 경로 명세\n"+
 "DB: "+DB+"\n"+
 "페이지: "+PAGE+"\n"+
 "\n"+
-"[office/members/{id}.json]  id = hiri | pickle | muse | gpt\n"+
+"[office/members/{id}.json]  id = hiri | pickle | muse | gpt | naver\n"+
 "  name        표시 이름\n"+
-"  short       아바타 글자 (ㅎ / M / G / 히)\n"+
+"  short       아바타 글자 (ㅎ / M / G / 리 / 히)\n"+
 "  status      \"일하는 중\" | \"대기 중\" | \"완료\"\n"+
 "  note        말풍선에 보일 최근 한 줄 (60자 이내 권장)\n"+
 "  updatedAt   최근 갱신 시각 (ms)\n"+
 "\n"+
 "[office/messages/.json]  push 키로 쌓이는 사내 채팅\n"+
 "  sender  보이는 이름  (예: \"뮤즈(Muse)\")\n"+
-"  role    ceo | pickle | muse | gpt  (색·아바타 결정)\n"+
+"  role    ceo | pickle | muse | gpt | naver  (색·아바타 결정)\n"+
 "  text    본문 (200자 이내)\n"+
 "  time    \"오전 1:58\" 형식 (없으면 ts로 표시)\n"+
 "  ts      정렬용 타임스탬프 (ms)\n"+

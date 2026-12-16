@@ -1171,17 +1171,27 @@
     document.body.style.overflow="";
   }
 
+  function setTab(tab, updateHash){
+    var btn=$('#tabbar .tab[data-tab="'+tab+'"]');
+    if(!btn) return;
+    $$("#tabbar .tab").forEach(function(b){ b.setAttribute("aria-selected", String(b===btn)); });
+    $$(".panel-view").forEach(function(p){ p.classList.remove("active"); });
+    var el=$("#view-"+tab);
+    if(el) el.classList.add("active");
+    if(tab==="chat"){ var sc=$("#chat-scroll"); if(sc) sc.scrollTop=sc.scrollHeight; }
+    if(updateHash!==false){
+      try{
+        var base=location.pathname+location.search;
+        history.replaceState(null,"", tab==="office" ? base : base+"#"+tab);
+      }catch(e){}
+    }
+  }
   function setupTabs(){
     $$("#tabbar .tab").forEach(function(btn){
-      btn.addEventListener("click",function(){
-        var tab=btn.dataset.tab;
-        $$("#tabbar .tab").forEach(function(b){ b.setAttribute("aria-selected", String(b===btn)); });
-        $$(".panel-view").forEach(function(p){ p.classList.remove("active"); });
-        var el=$("#view-"+tab);
-        if(el) el.classList.add("active");
-        if(tab==="chat"){ var s=$("#chat-scroll"); if(s) s.scrollTop=s.scrollHeight; }
-      });
+      btn.addEventListener("click",function(){ setTab(btn.dataset.tab); });
     });
+    var h=(location.hash||"").replace("#","");
+    if(h==="chat"||h==="tasks"||h==="office") setTab(h,false);
   }
 
   /* ---------------- ZOOM ---------------- */

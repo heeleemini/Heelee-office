@@ -701,6 +701,25 @@
     return lab;
   }
 
+  var PUSH_CHARS = "-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz";
+  function pushTime(key){
+    key=String(key||"");
+    if(key.length<8) return 0;
+    var ms=0;
+    for(var i=0;i<8;i++){
+      var idx=PUSH_CHARS.indexOf(key.charAt(i));
+      if(idx<0) return 0;
+      ms=ms*64+idx;
+    }
+    return ms;
+  }
+  function timeLabel(t, ts){
+    var s=(t==null?"":String(t)).trim();
+    if(!s) return ts?koTime(new Date(ts)):"";
+    if(s.length>12 || /^\d{4}[-./]\d{1,2}/.test(s)) return ts?koTime(new Date(ts)):"";
+    return s;
+  }
+
   function toast(msg){
     var el=$("#toast");
     el.textContent=msg;
@@ -854,7 +873,7 @@
       if(!v || typeof v!=="object") return;
       var text=(v.text!=null?String(v.text):"").trim();
       if(!text) return;
-      var ts=Number(v.ts)||0;
+      var ts=Number(v.ts)||pushTime(key)||0;
       arr.push({ key:key, sender:v.sender||"", role:v.role||"", text:text, time:v.time||"", ts:ts });
     });
     arr.sort(function(a,b){ return (a.ts||0)-(b.ts||0); });
@@ -893,7 +912,7 @@
         html+='<div class="daysep">'+esc(dayLabel(ts))+'</div>';
         last=dayKey(ts);
       }
-      var time = m.time || (m.ts?koTime(new Date(m.ts)):"");
+      var time = timeLabel(m.time, ts);
       html += '<div class="msg" data-role="'+role+'">'+
         '<div class="m-ava" style="--c1:'+meta.c1+';--c2:'+meta.c2+'">'+esc(meta.short)+'</div>'+
         '<div class="m-body">'+
@@ -919,7 +938,7 @@
       var v=state.tasks[k];
       if(!v||typeof v!=="object") return;
       if(!v.text) return;
-      arr.push({key:k,text:String(v.text),done:!!v.done,by:v.by||"",ts:Number(v.ts)||0});
+      arr.push({key:k,text:String(v.text),done:!!v.done,by:v.by||"",ts:Number(v.ts)||pushTime(k)||0});
     });
     arr.sort(function(a,b){
       if(a.done!==b.done) return a.done?1:-1;

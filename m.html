@@ -9,7 +9,7 @@
 </style>
 </head>
 <body>
-<iframe id="f" src="./"></iframe>
+<iframe id="f"></iframe>
 <script>
   var f = document.getElementById('f');
   f.addEventListener('load', function(){
@@ -21,6 +21,7 @@
       }catch(e){}
     }, 1800);
   });
+  f.src = './?cb=' + Date.now();
 </script>
 </body>
 </html>

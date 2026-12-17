@@ -1250,6 +1250,10 @@ REST
     var s=String((d&&d.stage!=null)?d.stage:"").replace(/[\[\]\s]/g,"");
     return DOC_STAGES.indexOf(s)>=0 ? s : DOC_STAGES[0];
   }
+  function docFieldOf(stage){
+    for(var i=0;i<DOC_FIELDS.length;i++){ if(DOC_FIELDS[i].stage===stage) return DOC_FIELDS[i].key; }
+    return DOC_FIELDS[0].key;
+  }
   function docFieldByKey(k){
     for(var i=0;i<DOC_FIELDS.length;i++){ if(DOC_FIELDS[i].key===k) return DOC_FIELDS[i]; }
     return DOC_FIELDS[0];

@@ -1360,11 +1360,21 @@ REST
       return '<button type="button" data-pick-field="'+f.key+'" aria-pressed="'+(docEdit.field===f.key?"true":"false")+'">'+esc(f.who)+' ['+esc(f.stage)+']</button>';
     }).join("");
   }
+  function switchDocField(next){
+    if(!docEdit || !next || docEdit.field===next) return;
+    docEdit.texts = docEdit.texts || {};
+    var d = (docEdit.mode==="edit" && docEdit.key) ? (state.docs[docEdit.key]||{}) : {};
+    docEdit.texts[docEdit.field] = $("#doc-note-input").value;
+    docEdit.field = next;
+    var base = (d[next]!=null) ? String(d[next]) : "";
+    var stash = docEdit.texts[next];
+    $("#doc-note-input").value = (stash!=null && stash!=="") ? stash : base;
+  }
   function openDocModal(mode,key,field){
     var d = (mode==="edit" && key && state.docs[key] && typeof state.docs[key]==="object") ? state.docs[key] : null;
     var fld = field || (d ? docFirstEmpty(d) : "mapNote");
     if(!docFieldByKey(fld)) fld="mapNote";
-    docEdit = { mode:(d?"edit":"new"), key:(d?key:null), stage:(d?docStageOf(d):DOC_STAGES[0]), field:fld };
+    docEdit = { mode:(d?"edit":"new"), key:(d?key:null), stage:(d?docStageOf(d):DOC_STAGES[0]), field:fld, texts:{} };
     $("#doc-modal-title").textContent = docEdit.mode==="edit" ? "✏️ 자료 수정" : "+ 새 소재 올리기";
     $("#doc-modal-sub").textContent = docEdit.mode==="edit"
       ? "단계와 내용을 고치면 다른 AI 화면에도 3초 안에 반영돼요."
@@ -1787,17 +1797,16 @@ REST
       if(dDel){ docDelete(dDel, dDel.dataset.docDel); return; }
       var pStage=e.target.closest ? e.target.closest("[data-pick-stage]") : null;
       if(pStage){
-        if(docEdit){ docEdit.stage=pStage.dataset.pickStage; renderDocPickers(); }
+        if(docEdit){
+          docEdit.stage=pStage.dataset.pickStage;
+          switchDocField(docFieldOf(docEdit.stage));
+          renderDocPickers();
+        }
         return;
       }
       var pField=e.target.closest ? e.target.closest("[data-pick-field]") : null;
       if(pField){
-        if(docEdit){
-          docEdit.field=pField.dataset.pickField;
-          var dd = (docEdit.mode==="edit" && docEdit.key) ? (state.docs[docEdit.key]||{}) : {};
-          $("#doc-note-input").value = (dd[docEdit.field]!=null) ? String(dd[docEdit.field]) : "";
-          renderDocPickers();
-        }
+        if(docEdit){ switchDocField(pField.dataset.pickField); renderDocPickers(); }
         return;
       }
     });

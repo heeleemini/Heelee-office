@@ -417,6 +417,76 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0);}
 
+  /* ---------- DOCS: 공유 자료실 ---------- */
+  #view-docs{margin-top:12px;}
+  .docs-head{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;}
+  .docs-head h2{margin:0;font-size:clamp(14px,3.6vw,17px);font-weight:800;color:#332647;}
+  .docs-head-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .dcount{font-size:11px;font-weight:800;color:#7c5cb8;background:#f6f0ff;border:1px solid rgba(139,92,246,.18);border-radius:999px;padding:5px 10px;}
+  .docs-sub{margin:7px 0 0;font-size:11.5px;line-height:1.55;color:var(--sub);}
+  .docs-author{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:11px;font-weight:800;color:#6b5c86;}
+  .docs-author select{
+    flex:1;min-width:0;max-width:240px;border:1px solid var(--line);background:#fbf8ff;border-radius:10px;
+    padding:7px 9px;font-size:12px;font-weight:700;color:#443a58;font-family:inherit;
+  }
+  .stage-flow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:10px;}
+  .stage-flow .arw{font-size:10px;color:#b4a7c9;font-weight:800;}
+  .stage-badge{
+    display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;white-space:nowrap;
+    font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;
+    border:1px solid rgba(139,92,246,.2);background:#f8f4fe;color:#6b46c1;
+  }
+  .stage-badge[data-stage="장소공유"]{background:#eefbf3;color:#2f8f5e;border-color:rgba(63,174,116,.3);}
+  .stage-badge[data-stage="기획"]{background:#edf4ff;color:#3566c9;border-color:rgba(59,111,212,.3);}
+  .stage-badge[data-stage="코스/초안"]{background:#f4eeff;color:#6b46c1;border-color:rgba(139,92,246,.32);}
+  .stage-badge[data-stage="제작/보강"]{background:#fff4ea;color:#bd6a2b;border-color:rgba(224,150,80,.34);}
+  .stage-badge[data-stage="발행"]{background:linear-gradient(120deg,#a78bfa,#7c3aed);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(124,58,237,.26);}
+
+  .docs-list{display:flex;flex-direction:column;gap:9px;margin-top:12px;}
+  .doc{
+    background:linear-gradient(180deg,#fdfaff,#fff);border:1px solid var(--line);border-radius:18px;padding:12px;
+    box-shadow:0 4px 14px rgba(120,80,140,.05);
+  }
+  .doc.open{border-color:rgba(139,92,246,.34);box-shadow:0 8px 24px rgba(120,80,140,.10);}
+  .doc-top{display:flex;align-items:flex-start;gap:8px;}
+  .doc-open{flex:1;min-width:0;text-align:left;background:none;border:0;padding:2px 0;cursor:pointer;display:block;}
+  .doc-title{display:block;font-size:13.5px;font-weight:800;color:#332647;line-height:1.35;word-break:break-word;}
+  .doc-meta{display:block;margin-top:3px;font-size:10px;color:#9b8fae;font-weight:700;}
+  .doc-body{margin-top:11px;padding-top:10px;border-top:1px dashed rgba(139,92,246,.24);}
+  .note-row{background:#fbf8ff;border:1px solid rgba(139,92,246,.12);border-radius:13px;padding:9px 10px;}
+  .note-row + .note-row{margin-top:6px;}
+  .note-row.is-empty{background:#fdfbff;border-style:dashed;}
+  .note-head{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+  .note-who{font-size:10.5px;font-weight:800;color:#6b5c86;}
+  .note-btn{
+    flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#6b46c1;cursor:pointer;
+    font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;
+  }
+  .note-btn:active{transform:scale(.97);}
+  .note-body{margin:5px 0 0;font-size:12px;line-height:1.55;color:#443a58;white-space:pre-wrap;word-break:break-word;}
+  .note-body.is-empty{color:#b1a6c2;}
+  .doc-sub-label{margin:11px 0 0;font-size:10.5px;font-weight:800;color:#6b5c86;}
+  .stage-picker{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+  .stage-picker button{
+    border:1.5px solid var(--line);background:#fff;color:#5f5178;cursor:pointer;
+    font-size:11px;font-weight:800;padding:7px 10px;border-radius:999px;
+  }
+  .stage-picker button[aria-pressed="true"]{
+    background:linear-gradient(120deg,#a78bfa,#7c3aed);color:#fff;border-color:transparent;
+    box-shadow:0 5px 14px rgba(124,58,237,.24);
+  }
+  .doc-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;}
+  .doc-actions .btn-primary{font-size:12px;padding:9px 14px;}
+  .doc-actions .btn-soft{font-size:11.5px;padding:8px 12px;}
+  .doc-actions .btn-soft.danger{color:#c2597a;border-color:rgba(194,89,122,.3);background:#fff6f9;}
+  .docs-api{margin-top:11px;font-size:10px;line-height:1.6;color:#9b8fae;word-break:break-all;}
+  .docs-api code{background:#f6f0ff;border-radius:5px;padding:1px 5px;font-size:9.5px;color:#6a4d86;}
+  input.doc-input,select.doc-input{
+    width:100%;border:1px solid var(--line);background:#fbf8ff;border-radius:12px;
+    padding:10px 12px;font-size:13px;color:#443a58;font-family:inherit;
+  }
+  input.doc-input:focus,select.doc-input:focus{outline:2px solid rgba(139,92,246,.45);outline-offset:1px;}
+
   /* ---------- RESPONSIVE ---------- */
   @media(max-width:999px){
     .tabbar{display:flex;}
@@ -431,6 +501,7 @@
     .col-right{position:sticky;top:14px;}
     .card + .card{margin-top:12px;}
     .col-right .card{margin-top:0;}
+    #view-docs{grid-column:1 / -1;}
   }
   @media(max-width:420px){
     .hero{padding:18px 16px 16px;border-radius:26px;margin:10px 8px 0;}
@@ -444,7 +515,7 @@
   }
   @media(max-width:600px){
     /* iOS가 입력할 때 화면을 확대하지 않도록 16px 유지 */
-    .chat-input,.task-add input,textarea.note{font-size:16px;}
+    .chat-input,.task-add input,textarea.note,.doc-input{font-size:16px;}
   }
   @media(prefers-reduced-motion:reduce){
     *{animation:none !important;transition:none !important;}
@@ -495,6 +566,7 @@
   <!-- TABS (mobile) -->
   <nav class="tabbar" id="tabbar" role="tablist" aria-label="오피스 화면 전환">
     <button class="tab" role="tab" aria-selected="true" data-tab="office">🏢 전체 평면도</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="docs">📁 공유 자료실</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="chat">💬 사내 채팅방</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="tasks">✅ 오늘 할 일</button>
   </nav>
@@ -573,6 +645,24 @@
         </div>
       </section>
     </div>
+
+    <!-- DOCS: 공유 자료실 -->
+    <section class="card panel-view" id="view-docs">
+      <div class="docs-head">
+        <h2>📁 공유 자료실</h2>
+        <div class="docs-head-r">
+          <span class="dcount" id="doc-count">소재 0개</span>
+          <button class="btn-primary" id="doc-new-btn" type="button">+ 새 소재 올리기</button>
+        </div>
+      </div>
+      <p class="docs-sub">소재 하나 = 카드 하나예요. 뮤즈가 장소를 올리고 → 챗GPT가 기획 → 피클이 코스·초안 → 버드가 보강 → 발행, 같은 카드를 순서대로 채워요.</p>
+      <div class="stage-flow" id="doc-flow"></div>
+      <label class="docs-author" for="docs-author">✍️ 지금 쓰는 사람
+        <select id="docs-author"></select>
+      </label>
+      <div class="docs-list" id="docs-list"></div>
+      <div class="docs-api">AI는 같은 곳에 바로 써요 · <code>GET / POST / PATCH / DELETE https://heelee-office-default-rtdb.firebaseio.com/office/docs.json</code></div>
+    </section>
   </div>
 </main>
 
@@ -592,6 +682,7 @@
       <button class="subtab" role="tab" aria-selected="false" data-agent="gpt">🤖 챗GPT</button>
       <button class="subtab" role="tab" aria-selected="false" data-agent="naver">💚 리미니미(버드)</button>
       <button class="subtab" role="tab" aria-selected="false" data-agent="pickle">🔵 히리미니미</button>
+      <button class="subtab" role="tab" aria-selected="false" data-agent="docs">📁 자료실</button>
       <button class="subtab" role="tab" aria-selected="false" data-agent="spec">📋 경로 명세</button>
     </div>
 
@@ -631,6 +722,77 @@
   </div>
 </div>
 
+<!-- DOC EDITOR MODAL -->
+<div class="modal" id="doc-modal" role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
+  <div class="modal-card" style="max-width:560px">
+    <div class="modal-head">
+      <div>
+        <h3 id="doc-modal-title">+ 새 소재 올리기</h3>
+        <p id="doc-modal-sub">소재 이름과 지금 단계를 정하고, 첫 내용을 붙여 넣어 주세요.</p>
+      </div>
+      <button class="xbtn" data-close aria-label="닫기">✕</button>
+    </div>
+
+    <label class="field-label" for="doc-title">소재 이름</label>
+    <input class="doc-input" id="doc-title" type="text" maxlength="60" placeholder="예: 코엑스 중앙해장" autocomplete="off">
+
+    <span class="field-label">지금 단계</span>
+    <div class="stage-picker" id="doc-stage-picker"></div>
+
+    <span class="field-label">어느 칸에 넣을까요?</span>
+    <div class="stage-picker" id="doc-field-picker"></div>
+
+    <label class="field-label" for="doc-note-input">내용</label>
+    <textarea class="note" id="doc-note-input" rows="6" maxlength="4000" placeholder="지도 링크·기획·코스/초안·보강 내용을 붙여 넣으세요"></textarea>
+
+    <label class="field-label" for="doc-by">작성자</label>
+    <select class="doc-input" id="doc-by"></select>
+
+    <div class="sheet-actions">
+      <button class="btn-soft" data-close type="button">취소</button>
+      <button class="btn-primary" id="doc-save" type="button">저장</button>
+    </div>
+    <div class="note-box" style="margin-top:10px">
+      <b>버드·뮤즈도 이 버튼으로 써요.</b> 카드를 펼치면 <b>단계 변경 · 내용 추가/수정 · 전체 복사</b> 버튼이 나와요.
+      저장하면 Firebase <code>office/docs</code>에 바로 들어가고, 화면은 3초마다 새로 읽어요.
+    </div>
+  </div>
+</div>
+
+<!-- 공유 자료실 경로 안내(연동 모달에서 그대로 보여 줌) -->
+<pre id="docs-guide" hidden>📁 공유 자료실 · Firebase 경로 안내
+DB: https://heelee-office-default-rtdb.firebaseio.com
+페이지: https://heeleemini.github.io/Heelee-office/#docs
+
+[office/docs/{pushKey}.json]  소재 하나 = 카드 하나
+  title       소재명 (예: 코엑스 중앙해장)
+  stage       "[장소공유]" | "[기획]" | "[코스/초안]" | "[제작/보강]" | "[발행]"
+  mapNote     1️⃣ 뮤즈     [장소공유] 지도 링크·장소 메모
+  planNote    2️⃣ 챗GPT    [기획] 기획·제목·구도
+  draftNote   3️⃣ 피클     [코스/초안] 촬영 코스·마스터 초안·샤오홍슈 캡션
+  finalNote   4️⃣ 버드·뮤즈 [제작/보강] 네이버 보강·릴스·스레드
+  updatedBy   마지막으로 쓴 사람
+  updatedAt   마지막 갱신 시각 (ms)
+
+분업 순서: [장소공유] → [기획] → [코스/초안] → [제작/보강] → [발행]
+
+REST
+  목록  GET    https://heelee-office-default-rtdb.firebaseio.com/office/docs.json
+  추가  POST   https://heelee-office-default-rtdb.firebaseio.com/office/docs.json
+        {"title":"코엑스 중앙해장","stage":"[기획]","mapNote":"","planNote":"","draftNote":"","finalNote":"","updatedBy":"챗GPT","updatedAt":<현재 ms>}
+  수정  PATCH  https://heelee-office-default-rtdb.firebaseio.com/office/docs/{key}.json
+        {"planNote":"기획·제목·구도","stage":"[기획]","updatedBy":"챗GPT","updatedAt":<현재 ms>}
+  삭제  DELETE https://heelee-office-default-rtdb.firebaseio.com/office/docs/{key}.json
+
+규칙
+· 한 카드의 네 칸(mapNote·planNote·draftNote·finalNote)을 함께 채워요. 남의 칸은 지우지 말고, 비어 있을 때만 채워 주세요.
+· stage는 다음 단계로 넘어갈 때만 바꿔요. [발행]은 대표(히리)가 확인한 뒤에.
+· 웹 화면에서도 같은 일을 해요: 카드 펼치기 → 단계 변경 / 내용 추가·수정 / 전체 복사.
+· curl 예시:
+  curl -X PATCH -H 'Content-Type: application/json' \
+    -d '{"draftNote":"삼성역 5번 출구 → 별마당 → 중앙해장 3분","stage":"[코스/초안]","updatedBy":"히리미니(피클)","updatedAt":1797440000000}' \
+    https://heelee-office-default-rtdb.firebaseio.com/office/docs/{key}.json</pre>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -652,6 +814,16 @@
   var AI_IDS = ["pickle","muse","gpt","naver"];
   var STATUSES = ["일하는 중","대기 중","완료"];
 
+  /* ---- 📁 공유 자료실(office/docs) ---- */
+  var DOC_STAGES = ["장소공유","기획","코스/초안","제작/보강","발행"];
+  var DOC_ICONS  = {"장소공유":"📍","기획":"🧠","코스/초안":"✍️","제작/보강":"🎬","발행":"🚀"};
+  var DOC_FIELDS = [
+    {key:"mapNote",   stage:"장소공유", who:"1️⃣ 뮤즈",      role:"muse"},
+    {key:"planNote",  stage:"기획",     who:"2️⃣ 챗GPT",     role:"gpt"},
+    {key:"draftNote", stage:"코스/초안", who:"3️⃣ 피클",      role:"pickle"},
+    {key:"finalNote", stage:"제작/보강", who:"4️⃣ 버드·뮤즈", role:"naver"}
+  ];
+
   var DEFAULT_NOTES = {
     hiri:"오늘도 오피스에서 힘차게 시작해 보자! 🔥",
     pickle:"코엑스 길찾기 샤오홍슈 영상 2종 · 자막까지 완료 ✅",
@@ -660,12 +832,16 @@
     naver:"네이버 블로그·클립 보조 대기 중"
   };
 
-  var state = { members:{}, messages:{}, tasks:{}, conn:true, syncAt:0 };
-  var sig = { chips:"", roster:"", chat:"", tasks:"", actors:"" };
+  var state = { members:{}, messages:{}, tasks:{}, docs:{}, conn:true, syncAt:0 };
+  var sig = { chips:"", roster:"", chat:"", tasks:"", actors:"", docs:"" };
   var composer = { role:"hiri" };
   var linkTab = "muse";
   var editingId = null;
   var editingStatus = "대기 중";
+  var openDocs = {};
+  var docEdit = null;
+  var docsAuthor = "hiri";
+  var delArmed = {};
 
   function $(s,r){ return (r||document).querySelector(s); }
   function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
@@ -751,9 +927,10 @@
     return fetch(DB+path+".json",{
       method:method,
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify(body)
+      body:(body===undefined||body===null) ? undefined : JSON.stringify(body)
     }).then(function(r){
       if(!r.ok) throw new Error("HTTP "+r.status);
+      if(r.status===204) return null;
       return r.json();
     });
   }
@@ -762,11 +939,13 @@
     return Promise.all([
       jget("/office/members"),
       jget("/office/messages"),
-      jget("/office/tasks")
+      jget("/office/tasks"),
+      jget("/office/docs")
     ]).then(function(res){
       state.members = (res[0] && typeof res[0]==="object") ? res[0] : {};
       state.messages = (res[1] && typeof res[1]==="object") ? res[1] : {};
       state.tasks = (res[2] && typeof res[2]==="object") ? res[2] : {};
+      state.docs = (res[3] && typeof res[3]==="object") ? res[3] : {};
       state.syncAt = Date.now();
       setConn(true);
       renderAll();
@@ -988,6 +1167,7 @@
     renderRoster();
     renderChat();
     renderTasks();
+    renderDocs();
   }
 
   /* ---------------- ACTIONS: MEMBER ---------------- */
@@ -1063,6 +1243,222 @@
     jwrite("PATCH","/office/tasks/"+key,{done:!t.done,updatedAt:Date.now()})
       .then(loadAll)
       .catch(function(e){ toast("변경 실패: "+(e&&e.message||"네트워크 오류")); });
+  }
+
+  /* ---------------- 📁 공유 자료실 (office/docs) ---------------- */
+  function docStageOf(d){
+    var s=String((d&&d.stage!=null)?d.stage:"").replace(/[\[\]\s]/g,"");
+    return DOC_STAGES.indexOf(s)>=0 ? s : DOC_STAGES[0];
+  }
+  function docFieldByKey(k){
+    for(var i=0;i<DOC_FIELDS.length;i++){ if(DOC_FIELDS[i].key===k) return DOC_FIELDS[i]; }
+    return DOC_FIELDS[0];
+  }
+  function docFirstEmpty(d){
+    for(var i=0;i<DOC_FIELDS.length;i++){
+      var k=DOC_FIELDS[i].key;
+      if(!(d[k]!=null && String(d[k]).trim())) return k;
+    }
+    return DOC_FIELDS[0].key;
+  }
+  function docsSorted(){
+    var arr=[];
+    Object.keys(state.docs).forEach(function(k){
+      var v=state.docs[k];
+      if(!v || typeof v!=="object") return;
+      arr.push({
+        key:k,
+        title:(v.title!=null?String(v.title):"").trim() || "제목 없음",
+        stage:docStageOf(v),
+        updatedBy:v.updatedBy||"",
+        updatedAt:Number(v.updatedAt)||0,
+        d:v
+      });
+    });
+    arr.sort(function(a,b){
+      var aDone=(a.stage===DOC_STAGES[4]), bDone=(b.stage===DOC_STAGES[4]);
+      if(aDone!==bDone) return aDone?1:-1;
+      return (b.updatedAt||0)-(a.updatedAt||0);
+    });
+    return arr;
+  }
+  function docCardHTML(x){
+    var key=x.key, d=x.d||{}, open=!!openDocs[key];
+    var notes=DOC_FIELDS.map(function(f){
+      var v = (d[f.key]!=null) ? String(d[f.key]).trim() : "";
+      return '<div class="note-row'+(v?"":" is-empty")+'">'+
+        '<div class="note-head">'+
+          '<span class="note-who">'+esc(f.who)+' · ['+esc(f.stage)+']</span>'+
+          '<button type="button" class="note-btn" data-doc-edit="'+esc(key)+'" data-field="'+f.key+'">'+(v?"✏️ 수정":"＋ 추가")+'</button>'+
+        '</div>'+
+        '<p class="note-body'+(v?"":" is-empty")+'">'+esc(v||"— 아직 비어 있어요")+'</p>'+
+      '</div>';
+    }).join("");
+    var picks=DOC_STAGES.map(function(s){
+      return '<button type="button" data-doc-stage="'+esc(key)+'" data-stage="'+esc(s)+'" aria-pressed="'+(x.stage===s?"true":"false")+'">'+
+        DOC_ICONS[s]+' '+esc(s)+'</button>';
+    }).join("");
+    var body = open
+      ? '<div class="doc-body">'+notes+
+          '<p class="doc-sub-label">단계 변경</p>'+
+          '<div class="stage-picker">'+picks+'</div>'+
+          '<div class="doc-actions">'+
+            '<button type="button" class="btn-primary" data-doc-edit="'+esc(key)+'" data-field="">✏️ 내용 추가/수정</button>'+
+            '<button type="button" class="btn-soft" data-doc-copy="'+esc(key)+'">📋 전체 복사</button>'+
+            '<button type="button" class="btn-soft danger" data-doc-del="'+esc(key)+'">🗑 삭제</button>'+
+          '</div>'+
+        '</div>'
+      : "";
+    return '<article class="doc'+(open?" open":"")+'" data-doc="'+esc(key)+'">'+
+      '<div class="doc-top">'+
+        '<button type="button" class="doc-open" data-doc-toggle="'+esc(key)+'" aria-expanded="'+(open?"true":"false")+'">'+
+          '<span class="doc-title">'+esc(x.title)+'</span>'+
+          '<span class="doc-meta">'+esc(x.updatedBy||"아직 작성자 없음")+(x.updatedAt?" · "+relTime(x.updatedAt):"")+' · '+(open?"접기 ▲":"펼치기 ▼")+'</span>'+
+        '</button>'+
+        '<span class="stage-badge" data-stage="'+esc(x.stage)+'">'+DOC_ICONS[x.stage]+' ['+esc(x.stage)+']</span>'+
+      '</div>'+
+      body+
+    '</article>';
+  }
+  function renderDocs(){
+    var list=docsSorted(), published=0;
+    list.forEach(function(x){ if(x.stage===DOC_STAGES[4]) published++; });
+    var cnt=$("#doc-count");
+    if(cnt) cnt.textContent = "소재 "+list.length+"개"+(published?" · 발행 "+published:"");
+    var html = list.length
+      ? list.map(docCardHTML).join("")
+      : '<div class="empty">아직 자료실이 비어 있어요.<br><b>+ 새 소재 올리기</b>를 눌러 첫 카드를 만들어 보세요.</div>';
+    if(html!==sig.docs){ $("#docs-list").innerHTML=html; sig.docs=html; }
+  }
+
+  function buildDocsChrome(){
+    var flow=$("#doc-flow");
+    if(flow){
+      flow.innerHTML = DOC_STAGES.map(function(s,i){
+        return (i?'<span class="arw">→</span>':'')+'<span class="stage-badge" data-stage="'+esc(s)+'">'+DOC_ICONS[s]+' '+esc(s)+'</span>';
+      }).join("");
+    }
+    var opts = ORDER.map(function(id){ return '<option value="'+id+'">'+esc(META[id].sender)+'</option>'; }).join("");
+    var a=$("#docs-author"), b=$("#doc-by");
+    if(a){ a.innerHTML=opts; a.value=docsAuthor; }
+    if(b){ b.innerHTML=opts; b.value=docsAuthor; }
+  }
+  function roleFromSender(name){
+    name=String(name||"");
+    for(var i=0;i<ORDER.length;i++){
+      var id=ORDER[i];
+      if(name===META[id].sender || name===META[id].name) return id;
+    }
+    return docsAuthor;
+  }
+  function renderDocPickers(){
+    if(!docEdit) return;
+    $("#doc-stage-picker").innerHTML = DOC_STAGES.map(function(s){
+      return '<button type="button" data-pick-stage="'+esc(s)+'" aria-pressed="'+(docEdit.stage===s?"true":"false")+'">'+DOC_ICONS[s]+' '+esc(s)+'</button>';
+    }).join("");
+    $("#doc-field-picker").innerHTML = DOC_FIELDS.map(function(f){
+      return '<button type="button" data-pick-field="'+f.key+'" aria-pressed="'+(docEdit.field===f.key?"true":"false")+'">'+esc(f.who)+' ['+esc(f.stage)+']</button>';
+    }).join("");
+  }
+  function openDocModal(mode,key,field){
+    var d = (mode==="edit" && key && state.docs[key] && typeof state.docs[key]==="object") ? state.docs[key] : null;
+    var fld = field || (d ? docFirstEmpty(d) : "mapNote");
+    if(!docFieldByKey(fld)) fld="mapNote";
+    docEdit = { mode:(d?"edit":"new"), key:(d?key:null), stage:(d?docStageOf(d):DOC_STAGES[0]), field:fld };
+    $("#doc-modal-title").textContent = docEdit.mode==="edit" ? "✏️ 자료 수정" : "+ 새 소재 올리기";
+    $("#doc-modal-sub").textContent = docEdit.mode==="edit"
+      ? "단계와 내용을 고치면 다른 AI 화면에도 3초 안에 반영돼요."
+      : "소재 이름과 지금 단계를 정하고, 첫 내용을 붙여 넣어 주세요.";
+    $("#doc-title").value = d ? String(d.title||"") : "";
+    $("#doc-note-input").value = (d && d[fld]!=null) ? String(d[fld]) : "";
+    $("#doc-by").value = d ? roleFromSender(d.updatedBy) : docsAuthor;
+    $("#doc-save").textContent = docEdit.mode==="edit" ? "저장" : "올리기";
+    renderDocPickers();
+    openModal("#doc-modal");
+  }
+  function saveDoc(){
+    if(!docEdit) return;
+    var title=$("#doc-title").value.trim().slice(0,60);
+    if(!title){ toast("소재 이름을 먼저 적어 주세요 ✍️"); $("#doc-title").focus(); return; }
+    var note=$("#doc-note-input").value.trim().slice(0,4000);
+    var byRole=$("#doc-by").value;
+    if(!META[byRole]) byRole=docsAuthor;
+    var payload={ title:title, stage:"["+docEdit.stage+"]", updatedBy:META[byRole].sender, updatedAt:Date.now() };
+    payload[docEdit.field]=note;
+    var btn=$("#doc-save"), label=btn.textContent;
+    btn.disabled=true; btn.textContent="저장 중…";
+    var mode=docEdit.mode, key=docEdit.key;
+    var req = mode==="edit"
+      ? jwrite("PATCH","/office/docs/"+encodeURIComponent(key),payload)
+      : jwrite("POST","/office/docs",payload);
+    req.then(function(res){
+      if(mode!=="edit" && res && res.name){ openDocs[res.name]=true; sig.docs=""; }
+      closeModal("#doc-modal");
+      docEdit=null;
+      toast(mode==="edit"?"자료실 카드를 수정했어요 📁":"새 소재 카드를 올렸어요 📁");
+      return loadAll();
+    }).catch(function(e){
+      toast("저장 실패: "+(e&&e.message||"네트워크 오류"));
+    }).then(function(){
+      btn.disabled=false; btn.textContent=label;
+    });
+  }
+  function setDocStage(key,stage){
+    if(DOC_STAGES.indexOf(stage)<0) return;
+    jwrite("PATCH","/office/docs/"+encodeURIComponent(key),{
+      stage:"["+stage+"]", updatedBy:META[docsAuthor].sender, updatedAt:Date.now()
+    }).then(function(){
+      toast("단계를 ["+stage+"]로 바꿨어요 ✅");
+      return loadAll();
+    }).catch(function(e){
+      toast("단계 변경 실패: "+(e&&e.message||"네트워크 오류"));
+    });
+  }
+  function docText(key){
+    var d=state.docs[key]||{}, stage=docStageOf(d);
+    var lines=["📁 "+(String(d.title||"").trim()||"제목 없음")+" · ["+stage+"]"];
+    if(d.updatedBy||d.updatedAt) lines.push("최근 수정: "+String(d.updatedBy||"")+(d.updatedAt?" · "+relTime(d.updatedAt):""));
+    lines.push("");
+    DOC_FIELDS.forEach(function(f){
+      lines.push(f.who+" ["+f.stage+"]");
+      lines.push((d[f.key]!=null && String(d[f.key]).trim()) ? String(d[f.key]).trim() : "(아직 없음)");
+      lines.push("");
+    });
+    return lines.join(String.fromCharCode(10)).replace(/\s+$/,"");
+  }
+  function copyDoc(key){
+    copyText(docText(key)).then(function(){
+      toast("카드 전체를 복사했어요 📋 다른 AI에 붙여넣기만 하면 돼요");
+    }).catch(function(){
+      toast("복사가 안 됐어요. 길게 눌러 직접 복사해 주세요.");
+    });
+  }
+  function docDelete(btn,key){
+    var now=Date.now();
+    if(!delArmed[key] || now-delArmed[key]>4000){
+      delArmed[key]=now;
+      btn.textContent="정말 삭제? 한 번 더";
+      toast("한 번 더 누르면 이 카드를 지워요 🗑");
+      setTimeout(function(){
+        if(delArmed[key] && Date.now()-delArmed[key]>=3900){
+          delete delArmed[key];
+          var b=$('[data-doc-del="'+key+'"]');
+          if(b) b.textContent="🗑 삭제";
+        }
+      },4000);
+      return;
+    }
+    delete delArmed[key];
+    btn.disabled=true; btn.textContent="지우는 중…";
+    jwrite("DELETE","/office/docs/"+encodeURIComponent(key)).then(function(){
+      delete openDocs[key];
+      sig.docs="";
+      toast("자료실 카드를 지웠어요 🗑");
+      return loadAll();
+    }).catch(function(e){
+      toast("삭제 실패: "+(e&&e.message||"네트워크 오류"));
+      btn.disabled=false; btn.textContent="🗑 삭제";
+    });
   }
 
   /* ---------------- AI LINK PROMPTS ---------------- */
@@ -1217,11 +1613,45 @@
 "\n"+
 "페이지는 3초마다 위 경로를 자동으로 다시 읽어 화면을 갱신한다.";
 
+  var NL = String.fromCharCode(10);
+
+  PROMPTS.docs = (document.getElementById("docs-guide") ? document.getElementById("docs-guide").textContent.trim() : "");
+  PROMPTS.spec = PROMPTS.spec + NL + NL + PROMPTS.docs;
+
+  PROMPTS.muse += NL + NL +
+    "4) 📁 공유 자료실(office/docs) — 소재 카드의 [장소공유] 칸에 장소 올리기" + NL +
+    "   GET   " + DB + "/office/docs.json" + NL +
+    "   PATCH " + DB + "/office/docs/{key}.json  " + '{"mapNote":"지도 링크·장소 메모","stage":"[장소공유]","updatedBy":"뮤즈(Muse)","updatedAt":<ms>}' + NL +
+    "   새 소재면 POST " + DB + "/office/docs.json  " + '{"title":"코엑스 중앙해장","stage":"[장소공유]","mapNote":"...","updatedBy":"뮤즈(Muse)","updatedAt":<ms>}' + NL +
+    "   분업 순서: [장소공유] → [기획] → [코스/초안] → [제작/보강] → [발행]";
+
+  PROMPTS.gpt += NL + NL +
+    "4) 📁 공유 자료실(office/docs) — 소재 카드의 [기획] 칸(planNote)" + NL +
+    "   GET   " + DB + "/office/docs.json" + NL +
+    "   PATCH " + DB + "/office/docs/{key}.json  " + '{"planNote":"기획·제목·구도","stage":"[기획]","updatedBy":"챗GPT","updatedAt":<ms>}' + NL +
+    "   새 소재면 POST " + DB + "/office/docs.json  " + '{"title":"...","stage":"[기획]","planNote":"...","updatedBy":"챗GPT","updatedAt":<ms>}' + NL +
+    "   분업 순서: [장소공유] → [기획] → [코스/초안] → [제작/보강] → [발행]";
+
+  PROMPTS.pickle += NL + NL +
+    "4) 📁 공유 자료실(office/docs) — 소재 카드의 [코스/초안] 칸(draftNote)" + NL +
+    "   GET   " + DB + "/office/docs.json" + NL +
+    "   PATCH " + DB + "/office/docs/{key}.json  " + '{"draftNote":"촬영 코스·마스터 초안·샤오홍슈 캡션","stage":"[코스/초안]","updatedBy":"히리미니(피클)","updatedAt":<ms>}' + NL +
+    "   새 소재면 POST " + DB + "/office/docs.json  " + '{"title":"...","stage":"[코스/초안]","draftNote":"...","updatedBy":"히리미니(피클)","updatedAt":<ms>}' + NL +
+    "   분업 순서: [장소공유] → [기획] → [코스/초안] → [제작/보강] → [발행]";
+
+  PROMPTS.naver += NL + NL +
+    "4) 📁 공유 자료실(office/docs) — 소재 카드의 [제작/보강] 칸(finalNote)" + NL +
+    "   GET   " + DB + "/office/docs.json" + NL +
+    "   PATCH " + DB + "/office/docs/{key}.json  " + '{"finalNote":"네이버 보강·릴스·스레드","stage":"[제작/보강]","updatedBy":"리미니미(버드)","updatedAt":<ms>}' + NL +
+    "   새 소재면 POST " + DB + "/office/docs.json  " + '{"title":"...","stage":"[장소공유]","updatedBy":"리미니미(버드)","updatedAt":<ms>}' + NL +
+    "   분업 순서: [장소공유] → [기획] → [코스/초안] → [제작/보강] → [발행]";
+
   function renderPrompt(){
     var box=$("#prompt-box");
     box.textContent=PROMPTS[linkTab]||"";
-    $("#copy-btn").textContent = linkTab==="spec" ? "📋 명세 복사" : "📋 프롬프트 복사";
-    $("#copy-curl").style.display = linkTab==="spec" ? "none" : "";
+    var isSpec=(linkTab==="spec"||linkTab==="docs");
+    $("#copy-btn").textContent = isSpec ? "📋 명세 복사" : "📋 프롬프트 복사";
+    $("#copy-curl").style.display = isSpec ? "none" : "";
   }
 
   function copyText(text){
@@ -1266,7 +1696,7 @@
       btn.addEventListener("click",function(){ setTab(btn.dataset.tab); });
     });
     var h=(location.hash||"").replace("#","");
-    if(h==="chat"||h==="tasks"||h==="office") setTab(h,false);
+    if(h==="chat"||h==="tasks"||h==="office"||h==="docs") setTab(h,false);
   }
 
   /* ---------------- ZOOM ---------------- */
@@ -1337,9 +1767,48 @@
         renderPrompt();
         return;
       }
+
+      /* ---- 📁 공유 자료실 ---- */
+      var dToggle=e.target.closest ? e.target.closest("[data-doc-toggle]") : null;
+      if(dToggle){
+        var dk=dToggle.dataset.docToggle;
+        openDocs[dk]=!openDocs[dk];
+        sig.docs="";
+        renderDocs();
+        return;
+      }
+      var dStage=e.target.closest ? e.target.closest("[data-doc-stage]") : null;
+      if(dStage){ setDocStage(dStage.dataset.docStage, dStage.dataset.stage); return; }
+      var dEdit=e.target.closest ? e.target.closest("[data-doc-edit]") : null;
+      if(dEdit){ openDocModal("edit", dEdit.dataset.docEdit, dEdit.dataset.field||""); return; }
+      var dCopy=e.target.closest ? e.target.closest("[data-doc-copy]") : null;
+      if(dCopy){ copyDoc(dCopy.dataset.docCopy); return; }
+      var dDel=e.target.closest ? e.target.closest("[data-doc-del]") : null;
+      if(dDel){ docDelete(dDel, dDel.dataset.docDel); return; }
+      var pStage=e.target.closest ? e.target.closest("[data-pick-stage]") : null;
+      if(pStage){
+        if(docEdit){ docEdit.stage=pStage.dataset.pickStage; renderDocPickers(); }
+        return;
+      }
+      var pField=e.target.closest ? e.target.closest("[data-pick-field]") : null;
+      if(pField){
+        if(docEdit){
+          docEdit.field=pField.dataset.pickField;
+          var dd = (docEdit.mode==="edit" && docEdit.key) ? (state.docs[docEdit.key]||{}) : {};
+          $("#doc-note-input").value = (dd[docEdit.field]!=null) ? String(dd[docEdit.field]) : "";
+          renderDocPickers();
+        }
+        return;
+      }
     });
 
     $("#ms-save").addEventListener("click",saveMember);
+    var docNewBtn=$("#doc-new-btn");
+    if(docNewBtn) docNewBtn.addEventListener("click",function(){ openDocModal("new",null,"mapNote"); });
+    var docAuthorSel=$("#docs-author");
+    if(docAuthorSel) docAuthorSel.addEventListener("change",function(){ docsAuthor=docAuthorSel.value; });
+    var docSaveBtn=$("#doc-save");
+    if(docSaveBtn) docSaveBtn.addEventListener("click",saveDoc);
     $("#chat-send").addEventListener("click",sendMessage);
     $("#chat-input").addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); sendMessage(); } });
     $("#task-form").addEventListener("submit",function(e){
@@ -1374,6 +1843,8 @@
   renderSummary();
   renderActors();
   renderTasks();
+  buildDocsChrome();
+  renderDocs();
   setupTabs();
   applyZoom();
   bind();

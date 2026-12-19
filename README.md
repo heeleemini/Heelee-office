@@ -12,7 +12,8 @@ Firebase Realtime Database와 실시간으로 연동됩니다.
 | 파일 | 설명 |
 | --- | --- |
 | `index.html` | 오피스 페이지 (단일 파일, 외부 라이브러리 없음) |
-| `office-v3.png` | 3D 오피스 배경 이미지 (연보라 스튜디오 + 5인 캐릭터) |
+| `office-v4.png` | 3D 오피스 배경 이미지 (연보라 스튜디오 + 몬치치 5인방 캐릭터) |
+| `office-v3.png` | 이전 버전 배경 이미지 (보관용) |
 | `office-v2.png` | 이전 버전 배경 이미지 (보관용) |
 
 ## Firebase 경로

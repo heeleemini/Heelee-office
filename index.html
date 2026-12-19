@@ -217,6 +217,7 @@
     border:4px solid transparent;border-top-color:rgba(255,255,255,.96);
   }
   .avatar{
+    position:relative;overflow:hidden;
     width:26px;height:26px;
     width:clamp(22px,5.4cqw,56px);height:clamp(22px,5.4cqw,56px);border-radius:50%;
     display:grid;place-items:center;
@@ -225,6 +226,8 @@
     box-shadow:0 4px 12px rgba(30,10,25,.35), inset 0 0 0 2px rgba(255,255,255,.55);
     line-height:1;
   }
+  .ava-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%;display:block;}
+  .avatar::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7);}
   .actor[data-status="working"] .avatar{animation:bob 2.6s ease-in-out infinite;}
   @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-2px);}}
   .badge{
@@ -248,8 +251,9 @@
     cursor:pointer;transition:transform .15s ease, box-shadow .15s ease;
   }
   .rcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft);}
-  .rcard-top{display:flex;align-items:center;gap:7px;}
-  .rcard .avatar{width:26px;height:26px;font-size:14px;box-shadow:none;}
+  .rcard-top{display:flex;align-items:center;gap:9px;}
+  .rcard .avatar{width:34px;height:34px;font-size:18px;box-shadow:0 3px 9px rgba(120,80,140,.18);}
+  .rcard .avatar::after{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85), inset 0 0 0 2.5px rgba(139,92,246,.14);}
   .rcard-name{font-size:11.5px;font-weight:800;color:#332647;line-height:1.25;}
   .rcard-name small{display:block;font-size:10px;font-weight:600;color:var(--sub);}
   .rcard-note{
@@ -308,10 +312,11 @@
   .daysep::before,.daysep::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(139,92,246,.22),transparent);}
   .msg{display:flex;gap:8px;align-items:flex-start;}
   .m-ava{
-    flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
-    font-size:14px;font-weight:800;color:#fff;background:linear-gradient(145deg,var(--c1,#c4b5fd),var(--c2,#9d7fe0));
+    position:relative;overflow:hidden;flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+    font-size:15px;font-weight:800;color:#fff;background:linear-gradient(145deg,var(--c1,#c4b5fd),var(--c2,#9d7fe0));
     box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);
   }
+  .m-ava::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7);}
   .m-body{min-width:0;max-width:calc(100% - 34px);}
   .m-name{font-size:10.5px;font-weight:800;color:#6b5c86;margin-bottom:2px;}
   .m-bubble{
@@ -366,6 +371,20 @@
   .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:4px;}
   .modal-head h3{margin:0;font-size:16px;font-weight:800;color:#332647;letter-spacing:-.01em;}
   .modal-head p{margin:5px 0 0;font-size:11.5px;color:var(--sub);line-height:1.5;}
+  .ms-head-main{display:flex;align-items:center;gap:13px;min-width:0;}
+  .ms-head-text{min-width:0;}
+  .ms-avatar{
+    flex:0 0 auto;position:relative;overflow:hidden;width:66px;height:66px;border-radius:50%;
+    display:grid;place-items:center;font-size:31px;line-height:1;
+    background:linear-gradient(145deg,var(--c1,#e9dcff),var(--c2,#a78bfa));
+    box-shadow:0 0 0 3px #fff, 0 0 0 5px rgba(167,139,250,.55), 0 10px 24px rgba(124,58,237,.30);
+  }
+  .ms-avatar .ava-img{box-shadow:none;}
+  .ms-avatar::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.75);}
+  @media(max-width:380px){
+    .ms-avatar{width:56px;height:56px;font-size:26px;}
+    .ms-head-main{gap:11px;}
+  }
   .xbtn{
     flex:0 0 auto;border:1px solid var(--line);background:#faf6ff;color:#5f5178;cursor:pointer;
     width:30px;height:30px;border-radius:50%;font-size:14px;font-weight:800;line-height:1;
@@ -702,9 +721,12 @@
 <div class="modal" id="member-modal" role="dialog" aria-modal="true" aria-labelledby="ms-title">
   <div class="modal-card" style="max-width:440px">
     <div class="modal-head">
-      <div>
-        <h3 id="ms-title">상태 변경</h3>
-        <p id="ms-sub">상태와 최근 한 줄을 바꾸면 오피스에 바로 반영돼요.</p>
+      <div class="ms-head-main">
+        <span class="ms-avatar" id="ms-avatar" aria-hidden="true">🎀</span>
+        <div class="ms-head-text">
+          <h3 id="ms-title">상태 변경</h3>
+          <p id="ms-sub">상태와 최근 한 줄을 바꾸면 오피스에 바로 반영돼요.</p>
+        </div>
       </div>
       <button class="xbtn" data-close aria-label="닫기">✕</button>
     </div>
@@ -803,11 +825,11 @@ REST
   var POLL_MS = 3000;
 
   var META = {
-    hiri:   {name:"대표 히리",        short:"🎀", chip:"대표 히리",        sender:"대표(히리)",        c1:"#ffd9d9", c2:"#e06b6b", seat:"top:23.5%;left:46.5%"},
-    pickle: {name:"히리미니미(피클)", short:"🩵", chip:"피클",             sender:"히리미니미(피클)", c1:"#b6d8fb", c2:"#5b8fd6", seat:"top:63%;left:48.5%"},
-    muse:   {name:"뮤즈(Muse)",       short:"🐰", chip:"뮤즈",             sender:"뮤즈(Muse)",       c1:"#ffe9f3", c2:"#f29ec5", seat:"top:51%;left:17.5%"},
-    gpt:    {name:"챗GPT",            short:"🎧", chip:"챗GPT",            sender:"챗GPT",            c1:"#c4f0d9", c2:"#43b183", seat:"top:45.5%;left:86%"},
-    naver:  {name:"리미니미(버드)",  short:"🐒", chip:"리미니미",       sender:"리미니미(버드)",        c1:"#ffc9df", c2:"#e3709f", seat:"top:21%;left:78%"}
+    hiri:   {name:"대표 히리",        short:"🎀", chip:"대표 히리",        sender:"대표(히리)",        c1:"#ffd9d9", c2:"#e06b6b", img:"avatars/hiri.png?v=1",   seat:"top:23.5%;left:46.5%"},
+    pickle: {name:"히리미니미(피클)", short:"🩵", chip:"피클",             sender:"히리미니미(피클)", c1:"#b6d8fb", c2:"#5b8fd6", img:"avatars/pickle.png?v=1", seat:"top:63%;left:48.5%"},
+    muse:   {name:"뮤즈(Muse)",       short:"🐰", chip:"뮤즈",             sender:"뮤즈(Muse)",       c1:"#ffe9f3", c2:"#f29ec5", img:"avatars/muse.png?v=1",   seat:"top:51%;left:17.5%"},
+    gpt:    {name:"챗GPT",            short:"🎧", chip:"챗GPT",            sender:"챗GPT",            c1:"#c4f0d9", c2:"#43b183", img:"avatars/gpt.png?v=1",    seat:"top:45.5%;left:86%"},
+    naver:  {name:"리미니미(버드)",  short:"🐒", chip:"리미니미",       sender:"리미니미(버드)",        c1:"#ffc9df", c2:"#e3709f", img:"avatars/naver.png?v=1",  seat:"top:21%;left:78%"}
   };
   var ORDER = ["hiri","pickle","muse","gpt","naver"];
   var AI_IDS = ["pickle","muse","gpt","naver"];
@@ -860,6 +882,13 @@ REST
     return m && typeof m==="object" ? m : {};
   }
   function memberName(id){ return member(id).name || META[id].name; }
+  function avatarHTML(id, extraStyle){
+    var m=META[id];
+    return '<span class="avatar" style="--c1:'+m.c1+';--c2:'+m.c2+(extraStyle?';'+extraStyle:'')+'">'+
+      '<span class="ava-emoji">'+esc(m.short)+'</span>'+
+      '<img class="ava-img" src="'+m.img+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">'+
+    '</span>';
+  }
 
   function koTime(d){
     var h=d.getHours(), m=d.getMinutes(), ap=h<12?"오전":"오후", hh=h%12;
@@ -1018,7 +1047,7 @@ REST
       b.setAttribute("aria-label", m.name+" 상태 바꾸기");
       b.innerHTML =
         '<span class="bubble"><i></i></span>'+
-        '<span class="avatar" style="--c1:'+m.c1+';--c2:'+m.c2+'">'+esc(m.short)+'</span>'+
+        avatarHTML(id)+
         '<span class="badge"><span class="dot"></span><span class="badge-name"></span></span>';
       b.addEventListener("click",function(){ openMember(id); });
       inner.appendChild(b);
@@ -1045,7 +1074,7 @@ REST
       var m=member(id), k=statusKey(m.status);
       return '<button type="button" class="rcard" data-status="'+k+'" data-open-member="'+id+'">'+
         '<span class="rcard-top">'+
-          '<span class="avatar" style="--c1:'+META[id].c1+';--c2:'+META[id].c2+'">'+esc(META[id].short)+'</span>'+
+          avatarHTML(id)+
           '<span class="rcard-name">'+esc(memberName(id))+'<small>'+statusLabel(m.status)+'</small></span>'+
         '</span>'+
         '<span class="rcard-note">'+esc((m.note&&String(m.note).trim())||DEFAULT_NOTES[id])+'</span>'+
@@ -1106,7 +1135,7 @@ REST
       }
       var time = timeLabel(m.time, ts);
       html += '<div class="msg" data-role="'+role+'">'+
-        '<div class="m-ava" style="--c1:'+meta.c1+';--c2:'+meta.c2+'">'+esc(meta.short)+'</div>'+
+        '<div class="m-ava" style="--c1:'+meta.c1+';--c2:'+meta.c2+'"><span class="ava-emoji">'+esc(meta.short)+'</span><img class="ava-img" src="'+META[meta.id].img+'" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div>'+
         '<div class="m-body">'+
           '<div class="m-name">'+esc(m.sender||meta.name)+'</div>'+
           '<div class="m-bubble">'+esc(m.text)+'</div>'+
@@ -1174,6 +1203,13 @@ REST
     editingId=id;
     var m=member(id);
     editingStatus=statusLabel(m.status);
+    var av=$("#ms-avatar");
+    if(av){
+      av.style.setProperty("--c1", META[id].c1);
+      av.style.setProperty("--c2", META[id].c2);
+      av.innerHTML='<span class="ava-emoji">'+esc(META[id].short)+'</span>'+
+        '<img class="ava-img" src="'+META[id].img+'" alt="'+esc(META[id].name)+' 프로필 사진" onerror="this.remove()">';
+    }
     $("#ms-title").textContent=META[id].name+" 상태";
     $("#ms-sub").textContent="바꾸면 오피스 화면과 DB에 바로 반영돼요.";
     $("#ms-status").innerHTML=STATUSES.map(function(s){
